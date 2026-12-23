@@ -1,0 +1,9 @@
+[#CHG-001, item, role=change, status=accepted, title="Total a cart"]
+--
+Rationale:: Callers need the amount to charge.
+Outcome:: A cart reports the sum of its line item prices, and rejects a negative price.
+Out-of-scope:: Discounts, tax, and currency conversion.
+
+addresses:REQ-001[]
+addresses:REQ-002[]
+--

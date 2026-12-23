@@ -1,0 +1,4 @@
+[#REQ-001, item, role=requirement, status=approved, title="A cart totals its line items"]
+--
+The system SHALL report a cart's total as the sum of its line item prices.
+--

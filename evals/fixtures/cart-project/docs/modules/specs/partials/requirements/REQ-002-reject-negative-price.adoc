@@ -1,0 +1,4 @@
+[#REQ-002, item, role=requirement, status=approved, title="A cart rejects a negative price"]
+--
+WHEN a line item carries a negative price, the system SHALL reject the item and report the offending price.
+--

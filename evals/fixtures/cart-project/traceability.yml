@@ -1,0 +1,14 @@
+extends: minimal
+
+roles:
+  - change
+
+roleGuidance:
+  change:
+    idPrefix: CHG
+
+relations:
+  change:
+    requirement:
+      addresses:
+        reverse: addressed_by

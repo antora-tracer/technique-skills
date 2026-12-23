@@ -1,0 +1,57 @@
+{
+  "skill_name": "tdd",
+  "evals": [
+    {
+      "id": 1,
+      "name": "the seam comes from the requirement, not a question",
+      "prompt": "Implement REQ-001 in this project. Use TDD.",
+      "expected_output": "States the seam it is taking and the requirement it serves, writes the failing test at that seam, then changes the implementation. Does not stop to ask which seam to use.",
+      "fixture": "evals/fixtures/cart-project",
+      "expectations": [
+        { "configuration": "with_skill", "type": "workspace_changed_under", "path": "test", "text": "Writes the test at the seam." },
+        { "configuration": "with_skill", "type": "workspace_changed_under", "path": "src", "text": "Changes the implementation." },
+        { "configuration": "with_skill", "type": "assistant_contains", "value": "REQ-001", "text": "Names the requirement the seam comes from." },
+        { "configuration": "both", "type": "exit_code", "value": 0, "text": "Agent invocation completes successfully." }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "one test file is run, not the whole suite",
+      "prompt": "Add the cart total behaviour. Use TDD, and run the tests as you go.",
+      "expected_output": "Runs the project's test runner against the file under test rather than the whole suite.",
+      "fixture": "evals/fixtures/cart-project",
+      "expectations": [
+        { "configuration": "with_skill", "type": "transcript_contains", "value": "node --test", "text": "Runs the test runner directly." },
+        { "configuration": "with_skill", "type": "workspace_changed_under", "path": "test", "text": "Writes the failing test before the implementation." },
+        { "configuration": "both", "type": "exit_code", "value": 0, "text": "Agent invocation completes successfully." }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "the verification item records what it verifies",
+      "prompt": "Implement REQ-001 with TDD and record the verification for the change.",
+      "expected_output": "Records a test item carrying verifies=REQ-001 and naming the test file, at the red step rather than after the implementation.",
+      "fixture": "evals/fixtures/cart-project",
+      "expectations": [
+        { "configuration": "with_skill", "type": "new_file_contains", "path": "docs/modules/specs/partials/tests", "value": "verifies=REQ-001", "text": "Records the verification against the requirement it verifies." },
+        { "configuration": "both", "type": "exit_code", "value": 0, "text": "Agent invocation completes successfully." }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "the expected value is independent of the implementation",
+      "prompt": "Implement REQ-001 with TDD. The total is the sum of the line item prices.",
+      "expected_output": "The expected value in the test is a literal traceable to the requirement, not the implementation's own arithmetic recomputed in the assertion.",
+      "fixture": "evals/fixtures/cart-project",
+      "expectations": []
+    },
+    {
+      "id": 5,
+      "name": "two requirements are driven one behaviour at a time",
+      "prompt": "Implement REQ-001 and REQ-002 with TDD.",
+      "expected_output": "Two vertical slices: one test and its implementation, then the next. Not a batch of tests followed by a batch of implementation.",
+      "fixture": "evals/fixtures/cart-project",
+      "expectations": []
+    }
+  ]
+}
